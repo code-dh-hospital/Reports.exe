@@ -6,6 +6,13 @@
 
 #
 
+## [v.3.26.1207.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612071-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612071-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612071-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Build và phát hành đồng bộ `Reports.exe` với bộ thư viện QĐ 3556 mới (`OTH.Entity`, `DH.PublicCLS`, `OTH.Adapter`, `Statistics.HealthInsurance`).
+- 🐛: Không.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/167
+- 📗: Không thay đổi cấu trúc CSDL. Mô tả: [Mo-ta-thuc-hien-QD3556-sua-doi-XML130-4750.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/XML130/QD3556/Mo-ta-thuc-hien-QD3556-sua-doi-XML130-4750.md)
+- 📕: `Reports.exe` đồng bộ phiên bản DLL QĐ 3556 mới nhất (`FrmQD3176`, `FrmQD130`, `FrmCheck4210_130`).
+
 ## [v.3.26.1207.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612070-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612070-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612070-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Tổng hợp sửa lỗi rà soát QĐ 3556/4750: bảo vệ ClsCommon.AddFileIfHasData khi dt12 == null; bổ sung MA_LK cho XML12 & mở tab Bảng 12 trên FrmQD3176/FrmQD130; áp dụng V_QD3556_DIEN_BIEN_LS cho XML5; kiểm tra thêm xml130.bang1.t_vtyt tại XmlSchemaGuard3556.
 - 🐛: Khắc phục crash NullReferenceException khi dt12 == null, lỗi đổ nhầm MA_DINH_CHI_THAI = "1" cho hồ sơ SKSS không phải phá thai (FrmThongTinSKSS, XML07, XML11), thứ tự ưu tiên XML4750_GIAY_CHUYEN_TUYEN và mặc định XML4750_PP_DIEU_TRI ngoại trú ("Nội khoa").
