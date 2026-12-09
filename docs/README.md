@@ -6,6 +6,13 @@
 
 #
 
+## [v.3.26.1209.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612090-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612090-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612090-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Đồng bộ bộ thư viện QĐ 3556/QĐ-BYT & XML 130-4750 sau PR #508 (`Statistics.HealthInsurance v1.26.1208.2`, `OTH.Adapter v1.26.1209.1`, `OTH.Entity v1.26.1209.0`): đồng bộ cơ chế `giuTran6TLCS` & bảo toàn `t_bhtt_gdv` trên cả `FrmQD130` và `FrmQD3176`, đồng thời ẩn/rỗng `t_thuoc`, `t_vtyt` trên lưới `dgBang1` đối với hồ sơ xuất theo QĐ 3556 và làm sạch tiêu đề tab `Bảng 12`.
+- 🐛: Khắc phục lệch dữ liệu giữa `FrmQD130` và `FrmQD3176` (`C3 / P1-4`: `FrmQD130` ghi đè sai `t_bhtt_gdv` và cả hai form ghi đè `t_thuoc`/`t_vtyt` trên hồ sơ QĐ 3556).
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/167#issuecomment-58044 (hdhiswork/TOLAPTRINH#167)
+- 📗: Không phát sinh bảng/cột mới tại module EXE. Mô tả: [Mo-ta-thuc-hien-QD3556-sua-doi-XML130-4750.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/XML130/QD3556/Mo-ta-thuc-hien-QD3556-sua-doi-XML130-4750.md)
+- 📕: `Reports.exe` -> Xuất dữ liệu theo QĐ 3176/3556 (`FrmQD3176`) & QĐ 130/4750 (`FrmQD130`): kiểm tra tab `Bảng 12`, cột `t_bhtt_gdv`, `t_thuoc`, `t_vtyt` khi lọc `Trong phạm vi BHYT` (`optBHYT`) và xuất XML 3556/4750.
+
 ## [v.3.26.1207.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612071-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612071-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612071-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Build và phát hành đồng bộ `Reports.exe` với bộ thư viện QĐ 3556 mới (`OTH.Entity`, `DH.PublicCLS`, `OTH.Adapter`, `Statistics.HealthInsurance`).
 - 🐛: Không.
