@@ -6,6 +6,26 @@
 
 #
 
+## [v.3.26.1212.4]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612124-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612124-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612124-NasDHSolutions.json)</sup></sup></sub>
+- ✨: [Reports, Statistics, OTH.XForms.v.1.0, OTH.Adapter] Khắc phục BLOCKER #60048 trên `Reports.exe` V1 (`Statistics.Forms.Main.FrmReports` & `FrmBenhLay`): truyền đủ `ClsInfoReports.strUserName` + cờ Admin sang `RuleEcds.OpenManager(...)`, giữ overload 5 tham số tương thích nhị phân, cập nhật lưới Tab 1 theo `payload_draft` sau Lưu tạm HIS và fix `_isDirty` trên `XFrmEcdsCaseEditor`.
+- 🐛: Khắc phục triệt để crash `MissingMethodException` khi mở Liên thông Bệnh truyền nhiễm (eCDS) từ menu `FrmReports` V1 và nút trên `FrmBenhLay`; chuẩn hóa full URL tài liệu đặc tả trong `docs/README.md`.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/863
+- 📗: Không tạo bảng mới; tái sử dụng `current.coderun` và `current.uuid_state`. Mô tả: [Mo-ta-yeucau-863-lien-thong-benh-truyen-nhiem-ecds.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/BAOCAO/Mo-ta-yeucau-863-lien-thong-benh-truyen-nhiem-ecds.md).
+- 📕: Reports -> Bệnh lây - Bệnh quan trọng -> Liên thông Bệnh truyền nhiễm (eCDS) (hoặc mở nhanh từ `FrmBenhLay`).
+![Menu Liên thông Bệnh truyền nhiễm (eCDS) trên Reports](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-863/debug-image-reports-frmmain2-menu-ecds.jpg)
+![XFrmEcdsManager trên Reports - Tab 1: Danh sách ca bệnh & Gửi eCDS](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-863/debug-image-reports-xfrmecdsmanager-tab1-danh-sach-ca-benh.png)
+![XFrmEcdsManager trên Reports - Tab 2: Đồng bộ Danh mục eCDS](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-863/debug-image-reports-xfrmecdsmanager-tab2-dong-bo-danh-muc.jpg)
+![XFrmEcdsManager trên Reports - Tab 3: Lịch sử gửi & Nhật ký JSON](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-863/debug-image-reports-xfrmecdsmanager-tab3-lich-su-json.png)
+- ✨: [OTH.Entity, OTH.Adapter, OTH.XForms.v.1.0] Phát hành đồng bộ `Reports.exe` hỗ trợ cấu hình con thuộc `XML07` (`HasExportXML07_BANT_TheoNgay`, `HasExportXML07_BANT_TheoDot`) trên các chức năng kiểm tra/xuất báo cáo XML4750.
+- 🐛: Giữ nguyên 100% cấu hình cũ và dữ liệu các bảng XML01..XML06, XML08..XML15.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1107
+- 📗: Không thay đổi DDL/DML CSDL (0 DDL runtime). Tài liệu đặc tả DH-02: [Mo-ta-yeucau-1107-cau-hinh-xml07-bant.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/BHXH/Mo-ta-yeucau-1107-cau-hinh-xml07-bant.md)
+- 📕: Xem chi tiết thao tác cấu hình và đối chứng E2E trong tài liệu DH-02.
+![XFrmOptionBHXH — Chế độ Xem tương thích ngược JSON cũ (2 option con thụt lề mặc định True, khóa ReadOnly & mờ khi XML07 cha tắt)](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1107/202612121223-debug-image-hospitaladmin-xfrmoptionbhxh-xml07-bant-default-view-1107.png)
+![XFrmOptionBHXH — Chế độ Sửa bật XML07 cha & tắt riêng 2 option con BANT theo ngày / theo đợt](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1107/202612121223-debug-image-hospitaladmin-xfrmoptionbhxh-xml07-edit-bant-off-1107.png)
+![XFrmBKXuatXML4750 — Hồ sơ BANT không sinh XML7 (tab XML07 trống, các bảng XML còn lại bất biến 100%)](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1107/202612121223-debug-image-hospitaladmin-xfrmbkxuatxml4750-bant-no-xml7-1107.png)
+![XFrmBKXuatXML4750 — Hồ sơ Bệnh án Nội trú vẫn sinh đầy đủ XML7 (CHI_TIEU_DU_LIEU_GIAY_RA_VIEN)](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1107/202612121223-debug-image-hospitaladmin-xfrmbkxuatxml4750-noitru-has-xml7-1107.png)
+
 ## [v.3.26.1212.3]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612123-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612123-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612123-NasDHSolutions.json)</sup></sup></sub>
 - ✨: [OTH.Entity, OTH.Adapter, OTH.XForms.v.1.0] Phát hành đồng bộ `Reports.exe` hỗ trợ cấu hình con thuộc `XML07` (`HasExportXML07_BANT_TheoNgay`, `HasExportXML07_BANT_TheoDot`) trên các chức năng kiểm tra/xuất báo cáo XML4750.
 - 🐛: Giữ nguyên 100% cấu hình cũ và dữ liệu các bảng XML01..XML06, XML08..XML15.
