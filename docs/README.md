@@ -6,6 +6,15 @@
 
 #
 
+## [v.3.26.1212.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612122-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612122-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612122-NasDHSolutions.json)</sup></sup></sub>
+- ✨: [Statistics, DH.ThongTinKSK, OTH.XForms.v.1.0, OTH.Adapter] Bổ sung menu `Đồng bộ GCS/GBT về Kho dữ liệu SYT TP.HCM` trong nhóm Đề án 06 trên `FrmReports` và đồng bộ nút `[Gửi SYT HCM]` trên thanh `cbButton` của `FrmGiayChungSinh`, `FrmGiayBaoTu`; loại bỏ xử lý ECDS thừa khỏi `FrmMain2`.
+- 🐛: Không ảnh hưởng luồng ký số XML BHXH hiện có.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1099
+- 📗: Sử dụng chung bảng `current.uuid_state` (tiền tố `syncsythcm`). Mô tả: [Mo-ta-yeucau-1099-lien-thong-gcs-gbt-kho-du-lieu-syt-hcm.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/KHO-DU-LIEU-SYT-HCM/Mo-ta-yeucau-1099-lien-thong-gcs-gbt-kho-du-lieu-syt-hcm.md).
+- 📕: Báo cáo -> Tiện ích -> Gửi dữ liệu Đề án 06 -> Đồng bộ GCS/GBT về Kho dữ liệu SYT TP.HCM / FrmGiayChungSinh / FrmGiayBaoTu.
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1099/debug-image-reports-frmgiaychungsinh-guisythcm-thanhcong.jpg)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1099/debug-image-reports-frmgiaybaotu-nut-guisythcm.jpg)
+
 ## [v.3.26.1212.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612121-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612121-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612121-NasDHSolutions.json)</sup></sup></sub>
 - ✨: [Reports, OTH.XForms.v.1.0, OTH.Adapter] Tổng hợp sửa lỗi review #59692 & kiểm thử E2E #59889 cho Liên thông Bệnh truyền nhiễm (eCDS): truyền tài khoản HIS + cờ Admin từ `FrmMain2` & `FrmBenhLay.OpenEcdsHandler` sang `XFrmEcdsManager`, bổ sung nút `Cấu hình eCDS` (Admin-only), nạp lịch sử Tab 3 on-demand, hoàn thiện Tab 5 Sốt rét và đồng bộ danh mục bất đồng bộ.
 - 🐛: Khắc phục crash `InvalidCastException` (`smallint` `uuid_state.state`), lệch index `_cboLoaiDt`, bind `_lueXaQuanLy` sang `CatDonVi`, `PhuongPhapPhatHienSotRet` (`1`/`2`), fallback `NgayRaVien` tử vong `ravien = 0`, `NULLIF` `dmdantoc.ma4750`, tối ưu `LookupPatientByKeyword` và xuất `.csv` UTF-8.
