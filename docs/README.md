@@ -6,6 +6,13 @@
 
 #
 
+## [v.3.26.1218.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612181-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612181-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612181-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Phát hành đồng bộ cùng `OTH.Adapter` & `OTH.XForms.v.1.0` cho chức năng Liên thông Bệnh truyền nhiễm (eCDS QĐ 4039) trong `Reports.exe`.
+- 🐛: Đồng bộ hiển thị Xã/Phường 2 cấp, Thôn/Ấp theo Xã, Dân tộc (`Khmer -> 58`) và toàn bộ Enum OpenAPI `gs.vadp.gov.vn/public/api-docs/fast-api` khi mở `XFrmEcdsManager` từ `FrmReports`.
+- ☑: [YEUCAU #863 (Comment #65160, #65200, #65219)](https://i.dh-his.com/hdhiswork/YEUCAU/issues/863#issuecomment-65200 (hdhiswork/YEUCAU#863))
+- 📗: Đọc dữ liệu ca bệnh Ngoại/Nội trú và danh mục chuẩn trên PostgreSQL (`tra_tracu_sobhxh3220_17112026`).
+- 📕: Đã kiểm chứng E2E trên `Reports.exe` V1 (`FrmReports` → `XFrmEcdsManager`, `17/11/2026` nạp đủ 5 ca): [E2E-7 Reports V1](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-863/202612180211-312_capture_e2e-65219-reports_1797559848136.png).
+
 ## [v.3.26.1218.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612180-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612180-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612180-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Đồng bộ phát hành kèm thư viện `DH.ChuKySo.v.24.26.1218.0` (hỗ trợ khai báo `Client ID` / `Client Secret` / `Profile ID` theo từng đơn vị cho Viettel MySign `loai = 1`, mở đồng bộ ký PDF & XML KSK 2062 cho VNPT SmartCA `loai = 3`, bật che ký tự mật khẩu `●` & khóa `ReadOnly` trên `FrmThongTinCTS`, cache RAM 60s cho CTS tổ chức khi ký lô XML4750).
 - 🐛: Đóng gói lại bản phát hành đồng bộ bản cập nhật `YEUCAU#1111#64746` & `#64647`.
