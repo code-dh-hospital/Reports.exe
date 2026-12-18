@@ -6,6 +6,13 @@
 
 #
 
+## [v.3.26.1218.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612182-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612182-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612182-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Phát hành đồng bộ cùng `OTH.Adapter` (`1.26.1218.0`) & `OTH.XForms.v.1.0` (`1.26.1218.0`) cho chức năng Liên thông Bệnh truyền nhiễm (eCDS QĐ 4039) trong `Reports.exe`.
+- 🐛: Đồng bộ hiển thị Xã/Phường 2 cấp (`maxa2cap`), Thôn/Ấp lọc động theo Xã, Dân tộc (`Khmer -> 58`), và toàn bộ 20 Enum OpenAPI `gs.vadp.gov.vn/public/api-docs/fast-api` khi mở `XFrmEcdsManager` từ `FrmReports`.
+- ☑: [YEUCAU #863 (Comment #65160, #65200, #65219)](https://i.dh-his.com/hdhiswork/YEUCAU/issues/863#issuecomment-65200 (hdhiswork/YEUCAU#863))
+- 📗: Đọc dữ liệu ca bệnh Ngoại/Nội trú và danh mục chuẩn trên PostgreSQL (`tra_tracu_sobhxh3220_17112026`).
+- 📕: Đã kiểm chứng E2E trên `Reports.exe` V1 (`FrmReports` → `XFrmEcdsManager`, `17/11/2026` nạp đủ 5 ca): [E2E-7 Reports V1](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-863/202612180211-312_capture_e2e-65219-reports_1797559848136.png).
+
 ## [v.3.26.1218.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612181-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612181-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612181-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Phát hành đồng bộ cùng `OTH.Adapter` & `OTH.XForms.v.1.0` cho chức năng Liên thông Bệnh truyền nhiễm (eCDS QĐ 4039) trong `Reports.exe`.
 - 🐛: Đồng bộ hiển thị Xã/Phường 2 cấp, Thôn/Ấp theo Xã, Dân tộc (`Khmer -> 58`) và toàn bộ Enum OpenAPI `gs.vadp.gov.vn/public/api-docs/fast-api` khi mở `XFrmEcdsManager` từ `FrmReports`.
