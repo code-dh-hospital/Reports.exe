@@ -6,6 +6,19 @@
 
 #
 
+## [v.3.26.1221.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612210-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612210-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612210-NasDHSolutions.json)</sup></sup></sub>
+- 🐛: Phát hành đồng bộ `OTH.Adapter` & `OTH.XForms.v.1.0` cho `XFrmEcdsManager` trong `Reports.exe`: đồng bộ `CatThon` theo `CatXa`, tối ưu `dmxa4750` & `BuildThonByXaIndex`, sửa ánh xạ Nghề nghiệp (`TE1`/`LR`/`TM`/`DV`/`100`/`TN`/`NT2`/`KH`), và gỡ toàn bộ ảnh rò rỉ PII cũ.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/863
+- 📕: Đối soát E2E trên `Reports.exe` V1 (`tra_tracu_sobhxh3220_17112026`, `17/11/2026`, nạp 5 ca, 0% PII):
+  - ![Reports Manager 0% PII](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-863/202612181427-457_e2e-65452-reports-manager-v3.png)
+---
+- ✨: Cập nhật phụ thuộc `DataHelper` (`1.26.1221.0`) — đồng bộ lọc dịch vụ CLS miễn giảm 100% giữa Mẫu 25a/26a/BANT/Mẫu 21 BHYT và XML4750/130.
+- 🐛: Khắc phục lỗi đối soát `FrmCheck4210_130` báo lệch `+109,500 VNĐ` (ca `makb = 2612012445` PK. Nam Phương) về `0 VNĐ` (`Đang khớp`).
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/207 | https://i.dh-his.com/code-dh-hospital/dh-hos-code-only/issues/728
+- 📗: Không thay đổi cấu trúc CSDL (Zero-DDL).
+- 📕: Thực hiện theo mô tả [Mo-ta-Dong-bo-loc-CLS-mien-giam-100-Mau25a-26a-BANT-Mau21-XML4750.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/Bao-cao-BHYT/Mo-ta-Dong-bo-loc-CLS-mien-giam-100-Mau25a-26a-BANT-Mau21-XML4750.md)
+![Đối soát XML4210/130 Trước và Sau sửa DataHelper](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-207/debug-image-reports-frmcheck4210-130-truoc-sau-miengiam100.png)
+
 ## [v.3.26.1218.3]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612183-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612183-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612183-NasDHSolutions.json)</sup></sup></sub>
 - 🐛: Phát hành đồng bộ `OTH.Adapter` & `OTH.XForms.v.1.0` cho `XFrmEcdsManager` trong `Reports.exe`: đồng bộ `CatThon` theo `CatXa`, tối ưu `dmxa4750` & `BuildThonByXaIndex`, sửa ánh xạ Nghề nghiệp (`TE1`/`LR`/`TM`/`DV`/`100`/`TN`/`NT2`/`KH`), và gỡ toàn bộ ảnh rò rỉ PII cũ.
 - ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/863
