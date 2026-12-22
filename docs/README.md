@@ -6,6 +6,13 @@
 
 #
 
+## [v.3.26.1222.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612220-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612220-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612220-NasDHSolutions.json)</sup></sup></sub>
+- 🐛: Phát hành đồng bộ `OTH.Adapter` & `OTH.XForms.v.1.0` (eCDS): ẩn checkbox `Không có CCCD` khi tạo ca mới (chỉ cho phép khi cập nhật ca cũ có `ID eCDS`) và khóa `Không có SĐT` với trẻ `< 12` tuổi trên `XFrmEcdsCaseEditor`.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/863
+- 📕: Đối soát E2E (`tra_tracu_sobhxh3220_17112026`, 0% PII):
+  - ![Ca mới ẩn Không có CCCD](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-863/202612210902-471_e2e-66328-newcase-cccd-sdt-adult.png)
+  - ![Ca cũ có ID hiện Không có CCCD](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-863/202612210902-473_e2e-66328-existingcase-cccd-bypass.png)
+
 ## [v.3.26.1221.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612211-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612211-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612211-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Cập nhật phụ thuộc `DataHelper` (`1.26.1221.1`) — đồng bộ lọc dịch vụ CLS miễn giảm 100% giữa Mẫu 25a/26a/BANT/Mẫu 21 BHYT và XML4750/130.
 - 🐛: Khắc phục lỗi đối soát `FrmCheck4210_130` báo lệch `+109,500 VNĐ` (ca `makb = 2612012445` PK. Nam Phương) về `0 VNĐ` (`Đang khớp`).
