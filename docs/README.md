@@ -6,6 +6,17 @@
 
 #
 
+## [v.3.26.1223.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612231-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612231-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612231-NasDHSolutions.json)</sup></sup></sub>
+- ✨: [DH.PublicCLS, DH.ThongTinKSK, Treatment, HosReg.Code] Triển khai PA 3 cấp số tự động MA_YTE (CT03) và SO_SERI (CT07) chuẩn 5+2+5 trên FrmCV3220 (iCV3220), thống nhất UI ↔ PDF ↔ XML và kiểm chứng E2E 0% PII.
+- 🐛: Khắc phục lỗi cổng BHXH báo trùng số seri / mã y tế khi bệnh nhân khám/điều trị nhiều lần.
+- ☑: [YEUCAU#1137](https://i.dh-his.com/hdhiswork/YEUCAU/issues/1137) | [Phân tích #755](https://i.dh-his.com/code-dh-hospital/dh-hos-code-only/issues/755)
+- 📗: Bổ sung current.cv3220_so_counter, current.cv3220_so_cap (UpdateStruc PG 9.4+) và tham số cv3220.sotudong = '0'.
+- 📕: Thực hiện theo mô tả [Cấp số tự động MA_YTE (CT03) và SO_SERI (CT07) CV3220](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/BHXH/Mo-ta-yeucau-1137-cv3220-so-seri-ma-yte-tu-dong.md) ([Local Relative](../../Mo-ta-he-thong/BHXH/Mo-ta-yeucau-1137-cv3220-so-seri-ma-yte-tu-dong.md))
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1137/debug-image-reports-frmcv3220-ct03-tat-bat-co.png)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1137/debug-image-reports-frmcv3220-ct07-tat-bat-co.png)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1137/debug-image-treatment-frmxuatvien-pdf-mayte.png)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1137/debug-image-updatestruc-frmappdrivefile-cap-nhat-cau-truc.png)
+
 ## [v.3.26.1223.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612230-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612230-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612230-NasDHSolutions.json)</sup></sup></sub>
 - 🐛: Phát hành đồng bộ `OTH.Adapter` (`v.1.26.1223.0`): chuẩn hóa thứ tự xác định `MA_DOITUONG_KCB` theo QĐ 3276/QĐ-BYT (`XML4750_MA_DOITUONG_KCB_QD3276()`), bổ sung Guard không BHYT, tối ưu cache `Common.HisObj.Dmdoituong` & static cache `current.system` (TTL 60s), và xử lý các edge case theo chỉ đạo #67483.
 - ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1143
