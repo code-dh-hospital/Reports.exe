@@ -6,6 +6,39 @@
 
 #
 
+## [v.3.26.1223.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612232-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612232-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612232-NasDHSolutions.json)</sup></sup></sub>
+- ✨: [DH.PublicCLS, DH.ThongTinKSK, Treatment, HosReg.Code] Triển khai PA 3 cấp số tự động MA_YTE (CT03) và SO_SERI (CT07) chuẩn 5+2+5 trên FrmCV3220 (iCV3220), thống nhất UI ↔ PDF ↔ XML và kiểm chứng E2E 0% PII.
+- 🐛: Khắc phục lỗi cổng BHXH báo trùng số seri / mã y tế khi bệnh nhân khám/điều trị nhiều lần.
+- ☑: [YEUCAU#1137](https://i.dh-his.com/hdhiswork/YEUCAU/issues/1137) | [Phân tích #755](https://i.dh-his.com/code-dh-hospital/dh-hos-code-only/issues/755)
+- 📗: Bổ sung current.cv3220_so_counter, current.cv3220_so_cap (UpdateStruc PG 9.4+) và tham số cv3220.sotudong = '0'.
+- 📕: Thực hiện theo mô tả [Cấp số tự động MA_YTE (CT03) và SO_SERI (CT07) CV3220](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/BHXH/Mo-ta-yeucau-1137-cv3220-so-seri-ma-yte-tu-dong.md) ([Local Relative](../../Mo-ta-he-thong/BHXH/Mo-ta-yeucau-1137-cv3220-so-seri-ma-yte-tu-dong.md))
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1137/debug-image-reports-frmcv3220-ct03-tat-bat-co.png)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1137/debug-image-reports-frmcv3220-ct07-tat-bat-co.png)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1137/debug-image-treatment-frmxuatvien-pdf-mayte.png)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1137/debug-image-updatestruc-frmappdrivefile-cap-nhat-cau-truc.png)
+- ✨: `[Reports | DataHelper | HosReg.DataAccess | HosReg.Code | Statistics.HealthInsurance]` Tổng hợp PA B tối ưu hiệu năng SQL (SARGable, `LATERAL`, `BuildYearMonthFilter`, `WindowAgg`) & C# O(N) (bỏ `DataTable.Copy()`/`Compute()` lặp, memoize `objCLS`, bỏ 17 khối `from row in IdGroup`, cache `current.system`) và xử lý an toàn timeout `57014` trên `FrmLuotDangKy`.
+- 🐛: Khắc phục lỗi xuất báo cáo bị lỗi timeout `57014` và treo UI 100% CPU trên BV Ô Môn (`46.85 GB`) & kiểm chứng đa DB Gò Vấp (`65.32 GB`). Parity 3 tầng Trước/Sau PASS 100% (`0` lệch dòng / `0` lệch BN / `0.00 đ` lệch tiền; C79a+Mau21 `15.6× / 89.6× SQL`, Sổ KB `5.3× UI / 38.1× SQL`).
+- ☑: https://i.dh-his.com/hdhiswork/LOI/issues/1153
+- 📗: Zero-DDL ở runtime C# (tương thích PG `9.4+` đến `11+`); bản nháp `UpdateStruc` 4 index (`loi-1153-reports-idx`, kiểm tra `pg_index`, khuyến nghị `CONCURRENTLY` ngoài giờ, chưa publish).
+- 📕: Thực hiện theo mô tả [Tối ưu hiệu năng xuất báo cáo Reports khắc phục lỗi timeout 57014 (BV Ô Môn)](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/BAOCAO/Mo-ta-loi-1153-reports-toi-uu-timeout.md) | [Script SQL đề xuất index PG 9.4+](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/BAOCAO/sql-loi-1153-index-reports-timeout.sql)
+![Parity ghép — Mẫu 21/BHYT CV285 (26/11/2026, 75/75 dòng, 0.00 đ)](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1153/202612231201-505_parity-pair-ca4-mau21-20261126.png)
+![Parity ghép — Mẫu C79a-HD QĐ4210 (26/11/2026, 1.064 HS, 15.6× nhanh hơn)](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1153/202612231201-506_parity-pair-ca4-mau79-20261126.png)
+![Parity ghép — FrmLuotDangKy PK06 (26/11/2026, 88/88 dòng, 0 diff)](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1153/202612231203-509_parity-pair-ca3-luotdangky-20261126-pk06.png)
+![Parity ghép — FrmSoKhamBenh Ngoại trú (29/11/2026, 94/94 dòng, 38.1× SQL)](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1153/202612231206-512_parity-pair-ca2-sokhambenh-20261129.png)
+![Parity ghép — FrmQD4210 Bảng 1 (29/11/2026, 12/12 HS, 0.00 đ)](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1153/202612231207-515_parity-pair-ca1-qd4210-20261129.png)
+![Parity lẻ — Mẫu 21/BHYT OLD (origin/main)](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1153/202612231158-501_parity-ca4-mau21-old-20261126.png)
+![Parity lẻ — Mẫu 21/BHYT NEW (PR #771)](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1153/202612231158-502_parity-ca4-mau21-new-20261126.png)
+![Parity lẻ — Mẫu C79a-HD OLD (origin/main)](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1153/202612231159-503_parity-ca4-mau79-grid-old-20261126.png)
+![Parity lẻ — Mẫu C79a-HD NEW (PR #771)](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1153/202612231159-504_parity-ca4-mau79-grid-new-20261126.png)
+![Ca 1 — QĐ 4210 (Ô Môn 25–30/11/2026, 5.121 HS)](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1153/202612231044-496_loi1153-ca1-qd4210-omon-clean.png)
+![Ca 2 — Sổ khám bệnh (Ô Môn 20–30/11/2026, 9.980 dòng, 12.5s)](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1153/202612230853-490_loi1153-ca2-sokhambenh-omon.png)
+![Ca 3a — Lượt đăng ký BC Tháng (30.418 dòng, 6.75s)](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1153/202612230845-488_loi1153-ca3-luotdangky-omon-t11.png)
+![Ca 3b — Lượt đăng ký Quí 4 (69.179 dòng, 17.4s)](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1153/202612230845-489_loi1153-ca3b-luotdangky-quy4-omon.png)
+![Ca 3c — Lượt đăng ký lọc PK 6 (2.075 dòng, 7.62s)](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1153/202612231047-498_loi1153-ca3c-luotdangky-phong06-omon.png)
+![Ca 4 — Mẫu C79a-HD (Ô Môn 31/10–01/12/2026, 22.216 dòng)](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1153/202612231018-491_loi1153-ca4-mau79-omon-t11.png)
+![Ca 4 — Mẫu 21/BHYT CV 285 (Ô Môn 31/10–01/12/2026, 128 DVKT)](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1153/202612231019-494_loi1153-ca4-mau21-omon-t11-full.png)
+![Ca 5 — Multi-DB Gò Vấp (65.32 GB, 10.732 dòng)](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1153/202612231046-497_loi1153-ca5-govap-mau79-t03.png)
+
 ## [v.3.26.1223.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612231-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612231-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612231-NasDHSolutions.json)</sup></sup></sub>
 - ✨: [DH.PublicCLS, DH.ThongTinKSK, Treatment, HosReg.Code] Triển khai PA 3 cấp số tự động MA_YTE (CT03) và SO_SERI (CT07) chuẩn 5+2+5 trên FrmCV3220 (iCV3220), thống nhất UI ↔ PDF ↔ XML và kiểm chứng E2E 0% PII.
 - 🐛: Khắc phục lỗi cổng BHXH báo trùng số seri / mã y tế khi bệnh nhân khám/điều trị nhiều lần.
