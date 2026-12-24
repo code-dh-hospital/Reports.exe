@@ -6,6 +6,14 @@
 
 #
 
+## [v.3.26.1224.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612240-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612240-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612240-NasDHSolutions.json)</sup></sup></sub>
+﻿- 🐛: Đồng bộ phát hành OTH.Adapter.v.1.26.1224.2 (R3 P1-1 & P1-2 — AGiamDinh.4750.XML01.MA_DOITUONG_KCB.cs): thay CmdPgSQL.DbOid (live SQL pg_database) bằng KqClsToaThuocHelper.BuildDbScopeKey(CmdPgSQL.conn) (0 SQL round-trip, null-safe); bổ sung TTL 60s, giới hạn 256 entries và không cache giá trị rỗng "" cho _dmDoiTuongBhytFallbackCache; khóa chặt Guard Nhóm 0 (string.IsNullOrEmpty(bhyt) || bhyt == "0" trả "9" kể cả khi isTheTam == true).
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1143
+- 📗: https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/XML130/QD4570/ma_doituong_kcb_qd3276.md
+- 📕: Đối soát Unit (0 SQL pg_database, biên isTheTam) & E2E trên 192.168.50.79:5433 / db_vienydhdt_122026 thấy trực tiếp cột MA_DOITUONG_KCB (0% PII):
+  - ![R3 XML01 Case 2, 3, 4, 5c](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1143/202612240137-545_debug-image-r3-xml01-vienydhdt-case2-3-4-5c-1143.png)
+  - ![R3 XML01 Case 5a Không BHYT -> 9](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1143/202612240138-543_capture_qa-adm-r3_1798076196552.png)
+
 ## [v.3.26.1223.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612232-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612232-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612232-NasDHSolutions.json)</sup></sup></sub>
 - ✨: [DH.PublicCLS, DH.ThongTinKSK, Treatment, HosReg.Code] Triển khai PA 3 cấp số tự động MA_YTE (CT03) và SO_SERI (CT07) chuẩn 5+2+5 trên FrmCV3220 (iCV3220), thống nhất UI ↔ PDF ↔ XML và kiểm chứng E2E 0% PII.
 - 🐛: Khắc phục lỗi cổng BHXH báo trùng số seri / mã y tế khi bệnh nhân khám/điều trị nhiều lần.
