@@ -6,6 +6,29 @@
 
 #
 
+## [v.3.26.1227.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612270-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612270-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612270-NasDHSolutions.json)</sup></sup></sub>
+
+### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
+
+- **Màn hình UI thực tế của HIS:** `DHG.Hospital Reports` → **`BC tổng hợp`** → **`FrmQD130`** (*"Xuất dữ liệu theo Quyết định 130/QĐ-BYT, ngày 18/01/2023 - Bổ sung theo Quyết định 4750/QĐ-BYT ngày 29/12/2023"*).
+- **Thao tác:** Chọn `Loại BC` (**`BC Tháng`** bỏ/tick **`Cả tháng`**, **`BC Quí`**, **`BC Năm`**, **`Tùy chọn`**) → bấm nút **`Xem`** (chạy `Bảng 1 → Bảng 15`).
+- **Mục đích & kết quả:** Đóng gói phát hành **`Reports.exe v.3.26.1227.0`** đồng bộ **`DataHelper.dll v.1.26.1227.0`**, giảm mạnh thời gian chạy & chống lỗi **`57014 statement timeout`** (đặc biệt **`Bảng 3`** `GetBang3`: **`BC Năm`** giảm **`47.1s → 21.6s`**, **`BC Quí`** **`11.0s → 5.2s`**, **`10 tháng`** **`27.0s → 19.0s`**, `0` temp final sort; `pknp`/`pkpn` **`0` hit** `dmtoathuoc`), nâng `CommandTimeout` hợp lý (**`60s` / `120s`**).
+- **Mặc định & CSDL:** **`Zero-DDL` trong code nghiệp vụ** (không cần bật/tắt tham số mới). Kèm **Script SQL Admin rời (`PG 9.4+`, `CONCURRENTLY`, chạy ngoài giờ):** [sql-item-291-xml130-indexes-pg94.sql](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/BAOCAO/sql-item-291-xml130-indexes-pg94.sql).
+- **Lưu ý đối chiếu `10 tháng` / cả năm:** Cảnh báo giới hạn RAM **`32-bit`** — khi nạp đồng thời toàn bộ 15 bảng của cả năm trên `an_omon_full_07122026`, tiến trình 64-bit đạt **`~7.6 GB` WS** (máy trạm 32-bit dễ gặp `OutOfMemoryException`). Khuyến nghị đối chiếu theo từng tháng trên CSDL lớn.
+- **Tài liệu & tương thích:** Xem thêm [Wiki hướng dẫn](https://i.dh-his.com/dh-assets/dh-huong-dan/wiki). Cần cập nhật đồng bộ **`Reports.exe v.3.26.1227.0`** & **`DataHelper.dll v.1.26.1227.0`**.
+
+---
+
+### Phần 2 — Chi tiết thay đổi
+
+- 🐛: Đóng gói phát hành `Reports.exe` đồng bộ **`DataHelper.dll v.1.26.1227.0`** (PR #829, Item #291 — không thay đổi mã nguồn C# của `Reports.exe`): tối ưu `Xml130Adapter.GetBang1..15` (`UNION ALL`, `b1 INNER JOIN b3`, `NOT EXISTS`, `LATERAL LIMIT 1` cho `chidinhcls`/`psdangky`/`bnnoitru`, guard `COALESCE(b3.mahh, '') <> ''`, cache kiểm tra cột QĐ 3556 thay `information_schema.columns`, nâng `CommandTimeout` `60s`/`120s`). Parity `100%` trên `GetBang1..15`.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/278
+- 📗: Zero-DDL 100% trong code C# runtime (tương thích PostgreSQL `9.4+` đến `11+`). Script SQL Admin rời chạy ngoài giờ (test rollback sạch + idempotency trên 4 DB gồm PG `9.4.26`): [sql-item-291-xml130-indexes-pg94.sql](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/BAOCAO/sql-item-291-xml130-indexes-pg94.sql).
+- 📕: E2E WinForms thật (`DHG.Hospital Reports` → `FrmQD130`, `0% PII`, `3/3` ảnh S3 `HTTP 200`, `Bridge v3.31.2 · Skill: Synced`):
+  ![BC Tháng 11/2026 — an_omon_full_07122026 (23,818 dòng)](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/item-291-xml130/202612270237-376_capture_agent-frmreports-i7xa_1798338935700.png)
+  ![BC Quí Q4/2026 — an_omon_full_07122026 (54,578 dòng)](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/item-291-xml130/202612270238-377_capture_agent-frmreports-i7xa_1798339092372.png)
+  ![BC năm 2026 — pknp_26122026_full (3 dòng, dmtoathuoc 3,003 dòng)](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/item-291-xml130/202612270241-378_capture_agent-frmreports-qwwh_1798339269044.png)
+
 ## [v.3.26.1226.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612262-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612262-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612262-NasDHSolutions.json)</sup></sup></sub>
 - ✨: `[DH.PublicCLS | DH.ThongTinKSK]` Đóng gói phát hành `Reports.exe` đồng bộ cấp số tự động `MA_YTE` (CT03) & `SO_SERI` (CT07) ngay khi bấm `Xem` trên `FrmCV3220` (`iCV3220`) khi bật `cv3220.sotudong = '1'`.
 - 🐛: Khắc phục lỗi KT1 `#69590`: bấm `Xem` trên `FrmCV3220` chưa hiển thị số `5+2+5` mới.
