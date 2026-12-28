@@ -6,6 +6,37 @@
 
 #
 
+## [v.3.26.1229.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612290-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612290-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612290-NasDHSolutions.json)</sup></sup></sub>
+
+### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
+
+- **Màn hình UI thực tế của HIS:**
+  - `DHG.Hospital Reports` → **`BC Quí - năm → Báo cáo khám Ngoại trú → Mẫu 20/BHYT`** / **`Mẫu 21/BHYT`** (gồm Thu phí, Chi tiết).
+  - `DHG.Hospital Reports` → **`BC Quí - năm → Báo cáo điều trị Ngoại trú / điều trị Nội trú → Mẫu 19/20/21/BHYT`**, **`Báo cáo Quân nhân`**, **`Thống kê các dịch vụ kỹ thuật thanh BHYT`**.
+- **Yêu cầu CSDL & hiệu năng:** **100% Zero-DDL** (tương thích hoàn toàn **PostgreSQL `9.4+` đến `11.19`**). Đóng gói phát hành đồng bộ bộ DLL/EXE cho **`Item #282` (`LOI#1153` · `PR #865`)**.
+- **Bộ phiên bản DLL/EXE phát hành đồng bộ (`Item #282` · `LOI#1153` · `PR #865`):**
+
+| Thứ tự DAG | Module | Phiên bản trước | Phiên bản mới |
+|---|---|---|---|
+| 1 | `DataHelper.dll` | `1.26.1228.0` | `1.26.1229.0` |
+| 2 | `Statistics.HealthInsurance.dll` | `1.26.1228.0` | `1.26.1229.0` |
+| 3 | `Reports.exe` | `3.26.1228.0` | `3.26.1229.0` |
+
+---
+
+### Phần 2 — Chi tiết thay đổi
+
+- ✨: [Reports.exe v.3.26.1229.0 | `PR #865` (`8e513b6a14`)] Đóng gói phát hành đồng bộ bộ thư viện DAG tối ưu `Item #282` / `LOI#1153` (`DataHelper.dll v.1.26.1229.0`, `Statistics.HealthInsurance.dll v.1.26.1229.0`): dọn sạch **20/20** hàm lọc kỳ `WHERE namkt||thangkt` / `namrv||thangrv` trong `MauBHYTAdapter.cs` sang `BuildYearMonthFilter` SARGable (siết `[P2]` `NumberStyles.None`, `CultureInfo.InvariantCulture`, `count < 0 → "1 = 0"`, escape fallback), đổi `13` dòng `::date` sang range nửa mở SARGable; giữ nguyên `212/212` dòng `SELECT CASE WHEN ... '201705'` và 100% chữ ký public.
+- 🐛: Khắc phục triệt để `ERROR 57014 statement timeout` trên các báo cáo BHYT Quí / Nội trú / Ngoại trú / BANT / Quân nhân / DVKT (`chidinhcls` `60s TO → 7.77s–30.0s`, `TP21` `60s TO → 2.65s–4.14s`, `psdangky` `21.75s → 70.6ms`, `bnnoitru` `1.70s → 18.8ms`, `DVKT` `27.8s → 1.66s`, `CT20NgT` `5.55s → 476ms`, `NT21` `4.24s → 345ms`).
+- ☑: https://i.dh-his.com/hdhiswork/LOI/issues/1153
+- 📗: Zero-DDL 100%, tương thích PostgreSQL `9.4+` đến `11.19`. Đối soát SQL READ-ONLY + `EXPLAIN (ANALYZE, BUFFERS)` trên **8/8 DB** (2× PG `9.4.26` + 6× PG `11.19` gồm `pkpn_26122026_full` `96148`, `pknp_26122026_full` `96152`, `tuan_dbgovap_full` cross-year `202512..202602`, `an_dalieu_f_04112026`, `an_dktp_0506_06102026`, `an_medic_md_f_01122026`): chênh lệch đúng **`0.00 đ`**, `EXCEPT ALL = 0`.
+- 📕: Đã build Release sạch (`0` lỗi), unit probe `BuildYearMonthFilter` (`20 PASS / 0 FAIL`), review độc lập (`0 P0 / 0 P1 / 2 P2`), đủ **3/3 ảnh E2E MCP Trước vs Sau (`0% PII`, `HTTP 200`, bucket `ohau27.08`)**:
+  - ![PKĐK Phương Nam (96148) — Mẫu 20 Q4/2026 Trước vs Sau (295 dòng, 5,801,109,429.94 đ, diff 0.00 đ)](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/bridge-debug/202612281312-940_item282_pkpn_mau20q4_before_after.png)
+  - ![PKĐK Nam Phương (96152) — Mẫu 20 Q4/2026 Trước vs Sau (214 dòng, 7,151,640,559.30 đ, diff 0.00 đ)](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/bridge-debug/202612281314-943_item282_pknp_mau20q4_before_after.png)
+  - ![BV ĐKTP (92004) — Nội trú Mẫu 21 Q2/2026 Trước vs Sau (743 dòng, 6,074→5,001 ms, diff 0.00 đ)](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/bridge-debug/202612281316-946_item282_dktp_noitru21q2_before_after.png)
+
+#
+
 ## [v.3.26.1227.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612270-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612270-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612270-NasDHSolutions.json)</sup></sup></sub>
 
 ### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
