@@ -6,6 +6,36 @@
 
 #
 
+## [v.3.26.1230.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612300-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612300-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612300-NasDHSolutions.json)</sup></sup></sub>
+### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng (Item #386 · PA 1 · PR #912)
+
+- **Vị trí trên phần mềm (UI HIS):** `DHG.Hospital Reports` → menu **Ngoại trú → Lượt đăng ký** (tab **Lượt đăng ký ban đầu** / `FrmLuotDangKy`).
+- **Mục đích đóng gói:** Phát hành **`Reports.exe v.3.26.1230.0`** tích hợp **`HosReg.Code.dll v.3.26.1230.2`** và **`Statistics.dll v.1.26.1230.0`** (không sửa mã nguồn C# của `Reports`).
+- **Hành vi trước / sau trên màn hình `FrmLuotDangKy`:**
+  - **Trước:** `ColumnSet0` (`Thông tin bệnh nhân`) gom cả `12` cột (`1.134 px`) với `FrozenColumns = 1`, khiến màn hình `1024×768` bị kín chỗ tới `Cmnd` — không cuộn ngang xem được `KIOS`, `Thu phí`, `Miễn phí`, `Bhyt`, `Trẻ em`, `KSK`, `0-5..>=90`, `Ngày điều trị`, `Ngày hết thuốc`.
+  - **Sau:** `ColumnSet0` giảm xuống đúng `3` cột đầu cố định bên trái (`Mã BN | ID | Họ tên` = `313 px`, giữ `"Tổng cộng:"` ghim trái), `ColumnSet1` mới (`Thông tin chi tiết` = `9` cột / `821 px`) cho phép cuộn ngang xem đầy đủ toàn bộ các nhóm cột phía sau.
+- **Phạm vi ảnh hưởng:** Mọi cơ sở y tế sử dụng `Reports.exe` (đặc biệt trên màn hình `1024×768` và `1366×768`).
+- **Yêu cầu CSDL:** **Zero-DDL 100%** (tương thích PostgreSQL `9.4+`).
+- **Bộ phiên bản tương thích (DAG B4 — tối thiểu đúng phân hệ `Reports`):**
+  | Thứ tự DAG | Module | Phiên bản trước | Phiên bản mới |
+  | :---: | :--- | :---: | :---: |
+  | 1 | `HosReg.Code.dll` | `3.26.1230.1` | `3.26.1230.2` |
+  | 2 | `Statistics.dll` | `1.26.1224.0` | `1.26.1230.0` |
+  | 3 | `Reports.exe` | `3.26.1229.1` | `3.26.1230.0` |
+
+---
+
+### Phần 2 — Chi tiết thay đổi
+
+- ✨: `[Reports | Item #386 · PA 1 · PR #912]` Đóng gói phát hành **`Reports.exe v.3.26.1230.0`** tích hợp **`HosReg.Code.dll v.3.26.1230.2`** & **`Statistics.dll v.1.26.1230.0`** (không sửa mã nguồn C# của `Reports`).
+- 🐛: Kế thừa bản vá `HosReg.Code/Reports/FrmLuotDangKy.resx`: tách `ColumnSet0` (`12` cột / `1.134 px`) thành `ColumnSet0` (`3` cột cố định / `313 px`) + `ColumnSet1` (`Thông tin chi tiết`, `9` cột / `821 px`), dịch `ColumnSet1..15` → `ColumnSet2..16`, gỡ 2 entry đè ẩn cũ (`10:tuoi`, `9:mathe`), giữ nguyên `FrozenColumns = 1`, `CellLayoutMode = UseColumnSets`, và `ColumnSets["bntaikham"]`.
+- 📗: Zero-DDL 100%, tương thích ngược PostgreSQL `9.4+`.
+- 📕: Đã kiểm chứng E2E Trước vs Sau trên `Reports.exe` (`dh-his-bridge v3.31.7`, DB `tra_dongtay_dia_mathinh_03122025`, ngày `03/12/2025`, `403` dòng / `10` khoa/phòng, hồi quy `chkNhom`, `FilterRow`, checkbox lọc, Export Excel `.xls`/`.xlsx`, in Crystal Report `rptLuotDangKy`, `0% PII`, **4/4 ảnh S3 `HTTP 200`**):
+  - ![Trước vs Sau (1024×768 cuộn ngang phải)](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/item-386/202612301154-1214_item386_01_before_vs_after_1024.png)
+  - ![Sau (1366×768 đầu bảng & cuối bảng)](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/item-386/202612301154-1215_item386_02_after_1366_start_vs_end.png)
+  - ![Hồi quy chkNhom & FilterRow](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/item-386/202612301154-1216_item386_03_regression_nhom_filterrow.png)
+  - ![Export Excel (dòng tổng theo group) & In rptLuotDangKy](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/item-386/202612301154-1217_item386_04_excel_group_totals_and_report.png)
+
 ## [v.3.26.1229.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612291-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612291-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612291-NasDHSolutions.json)</sup></sup></sub>
 
 ### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng (TOLAPTRINH#298 · PR #878)
