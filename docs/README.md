@@ -6,6 +6,42 @@
 
 #
 
+## [v.3.27.0102.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32701020-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32701020-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32701020-NasDHSolutions.json)</sup></sup></sub>
+
+### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
+
+- **Vị trí trên phần mềm (UI HIS):**
+  - **`DHG.Hospital Reports`** → menu **BC tổng hợp → Báo cáo khám Ngoại trú → Mẫu C79a-HD** (và các form BHYT anh em: `Mẫu C79a-HD` nhóm, `Mẫu C80a-HD`, `Mẫu C80a-HD` nhóm, `Bệnh án ngoại trú`, `Bảng 2/3/4/5` QĐ 4210, `Mẫu 19/20/21` BHYT).
+- **Tác động nghiệp vụ (`Item #419` · `TOLAPTRINH#320` · `PR #937`):**
+  - Phát hành đồng bộ **`Reports.exe v.3.27.0102.0`** tích hợp **`DataHelper.dll v.1.27.0102.0`** và **`Statistics.HealthInsurance.dll v.1.27.0102.0`** (không sửa mã nguồn C# của `Reports`).
+  - Khắc phục triệt để lỗi **timeout 20s → văng `System.NullReferenceException` và kẹt nhãn tab mặc định** khi lập **Mẫu C79a-HD** trên các CSDL cỡ vừa–lớn (như PKĐK Phương Nam `96148`, BV Quận 12 `79029`).
+- **Yêu cầu triển khai & CSDL:**
+  - **`Zero-DDL 100%`**, không chạy script SQL, **không cần chỉnh tham số hệ thống**.
+  - Tương thích ngược **PostgreSQL `9.4+` đến `11.19`**.
+- **Bảng phiên bản tương thích (đồng bộ 3 repo theo DAG):**
+
+| Thứ tự DAG | Module | Phiên bản trước | Phiên bản mới |
+| :---: | :--- | :---: | :---: |
+| 1 | `DataHelper.dll` | `1.26.1229.0` | `1.27.0102.0` |
+| 2 | `Statistics.HealthInsurance.dll` | `1.26.1229.0` | `1.27.0102.0` |
+| 3 | **`Reports.exe`** | `3.26.1230.1` | **`3.27.0102.0`** |
+
+---
+
+### Phần 2 — Chi tiết thay đổi
+
+- ✨: [Reports v.3.27.0102.0 | `PR #937` (`23ee97214`)] Đóng gói phát hành đồng bộ **`Reports.exe v.3.27.0102.0`** tích hợp `DataHelper.dll v.1.27.0102.0` (37/37 `LEFT JOIN current.dmcls` → `LATERAL`, 13/13 `ExecuteDataTable` → timeout `90s`) và `Statistics.HealthInsurance.dll v.1.27.0102.0` (null-guard đồng bộ trên 14 form BHYT).
+- 🐛: Khắc phục triệt để sự cố trên `Reports v.3.26.1229.1`: `Mẫu C79a-HD` bị timeout 20s gây `NullReferenceException` tại `FrmBCTongHop_NgoaiTru_Mau25aCT.filter()` ← `mcbLoc_ValueChanged()` ← `Load()` (kẹt nhãn tab mặc định). Sau vá: nạp trọn tháng 12/2026 trên `96148` (`15,355` hồ sơ) hoàn tất sạch trong `31.59s`, hiển thị đúng tab **`Mẫu C79a-HD`**, 0 timeout / 0 NRE.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/320
+- 📗: Zero-DDL 100%, tương thích PostgreSQL `9.4+` đến `11.19`. Đối soát `EXPLAIN (ANALYZE, BUFFERS)` + `EXCEPT ALL` read-only trên 4 DB: `96148` (`2,731 ms`, `0/0`, `0.00 đ`), `96152` (`5,059 ms` warm, `0/0`, `0.00 đ`), `79029` (`843 ms`, `0/0`, `0.00 đ`), PG `9.4.26` (`0.82 ms`, `0 Seq Scan on dmcls`).
+- 📕: MSBuild 15.0 Release `3/3` (`0` lỗi), Review độc lập **PASS (`0 P0 / 0 P1`)**, E2E WinForms (`dh-his-bridge v3.34.2`, `0% PII`, `HTTP 200`): `96148` nạp **31.59s** (`15,355` hồ sơ), `96152` nạp **37.68s** (`16,156` hồ sơ, đổi lọc `mcbLoc` 3 lần trong `422 ms`). *Ghi nhận pre-existing:* Janus `GridEX` re-group chậm khi giữ trọn 15,355 dòng bật Group lúc đổi `mcbLoc` (không phát sinh NRE/exception).
+
+![96148 Mẫu C79a-HD E2E 0% PII](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-419/202701020347-921_capture_item419-pkpn2_1798861653223.png)
+
+![96152 Mẫu C79a-HD E2E 0% PII](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-419/202701020349-923_capture_item419-pknp_1798861777349.png)
+
+#
+
 ## [v.3.26.1230.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612301-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612301-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FReportsexe%2F32612301-NasDHSolutions.json)</sup></sup></sub>
 ### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng (TOLAPTRINH#313 · Item #386 · PA 1 · PR #912)
 
